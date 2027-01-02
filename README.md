@@ -1,11 +1,15 @@
-# R5 manual tea mixing • evidence for Game2Sim #99
+# Manual tea station · Game2Sim #99 and #105
 
-The four views in `scene/` come from the winning run on seed 300. The MuJoCo model used by the policy and the replay is the same. The wrist camera is fixed to link6.
+| Arm | Complete run | Wrong order | Logged states |
+| --- | --- | --- | --- |
+| ARX R5a | [Win](r5/win.mp4) | [Loss](r5/lose.mp4) | [19 recordings](r5/recordings) |
+| Franka Emika Panda | [Win](panda/win.mp4) | [Loss](panda/lose.mp4) | [19 recordings](panda/recordings) |
+| AgileX PiPER | [Win](piper/win.mp4) | [Loss](piper/lose.mp4) | [19 recordings](piper/recordings) |
 
-Original fixture, images and simulation data by @zijianzhang30 with AI assistance, under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The ARX R5a manufacturer package declares BSD. [Bench assets](https://github.com/PhysLadder-Benchmark/PhysLadder-Assets/tree/96936831ea7d782a9c35d5e459920cb9ecc0fde1) supply the robot and the two CC0 Poly Haven textures [Kitchen Wood](https://polyhaven.com/a/kitchen_wood) and [Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02). Only rendered views are distributed here. No game assets.
+[Simulation code](https://github.com/zijianzhang30/Game2Sim/commit/13ff55f201023455989637bd465d814b97bf762d) · [Submission and evaluation instructions](https://github.com/primorLee/Game2Sim/pull/105). The task IDs share the prefix `rust-manual-tea-slots`. Their runner hashes are 010b74f886 (R5a), 7a5381427e (Panda) and c46011625f (PiPER).
 
-## Evaluation data
+Each folder includes a win on seeds 400–415 and the other three conditions on 400. Replay files hold 20 Hz samples plus events and the terminal frame. Each sample includes simulated seconds, command, generalized position and velocity, servo targets, contact geometry pairs with normal force, bilateral contacts on portions, batch count and new events. Forward kinematics recovers body and sensor poses. Verify using `shasum -a 256 -c SHA256SUMS` at the root.
 
-Game2Sim task `rust-manual-tea-slots`, simulation commit `b12a86d612dc3455ca041a0b5458e00788f20989`, code hash `d39372ea3b`. The two silent H.264 films show seed 300. The archive has all 16 winning trials (seeds 300–315) plus the other three conditions for seed 300. Verify the files with `shasum -a 256 -c SHA256SUMS`.
+Both films for each model and all its stills use recorded seed 400 physics and the native MuJoCo renderer. The inset is a synchronized wrist view. Playback alternates 1× and 5× with a short final hold. There is no audio.
 
-Each compressed JSONL row holds time in seconds, MuJoCo qpos and qvel in model order, eight actuator targets, the current command, contacts as geometry pairs with normal force in N, bilateral grips, the output count and new events. The state determines all rigid body and camera poses by forward kinematics. Samples are 50 ms apart or closer on events. The separate PR contains a trace and results row for all 64 trials, full replay instructions and a verification script.
+Original fixture, films, images and simulation data by @zijianzhang30 with AI assistance under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Source models retain their own licenses. The [Bench assets](https://github.com/PhysLadder-Benchmark/PhysLadder-Assets/tree/96936831ea7d782a9c35d5e459920cb9ecc0fde1) supply the ARX R5a (BSD as declared) and CC0 Poly Haven textures Kitchen Wood and Concrete Floor 02. [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a) supplies the Panda (Apache-2.0) and PiPER (MIT, RosenYin). Source meshes and game files are absent from this data branch.
